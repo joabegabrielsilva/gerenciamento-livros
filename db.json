@@ -1,0 +1,39 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "name": "O Pequeno Príncipe",
+      "description": "Um pequeno príncipe visita outros planetas .",
+      "price": 29.90,
+      "category": "Infantil"
+    },
+    {
+      "id": "2",
+      "name": "Gravity Falls: Diário 3",
+      "description": "Um diário com anotações sobre criaturas e mistérios  estranhos em Gravity Falls.",
+      "price": 89.90,
+      "category": "Aventura"
+    },
+    {
+      "id": "3",
+      "name": "Meridiano de Sangue",
+      "description": "Um jovem se junta a um grupo violento na fronteira entre os Estados Unidos e o Mexico e conhece o Judge Holden.",
+      "price": 69.90,
+      "category": "Faroeste"
+    },
+    {
+      "id": "4",
+      "name": "O Hobbit",
+      "description": "Bilbo Bolseiro embarca com um grupo de anões em uma jornada para recuperar um tesouro.",
+      "price": 59.90,
+      "category": "Fantasia"
+    },
+    {
+      "id": "5",
+      "name": "Hora de Aventura",
+      "description": "Finn e Jake vivem aventuras na Terra de Ooo .",
+      "price": 49.90,
+      "category": "Quadrinhos"
+    }
+  ]
+}
