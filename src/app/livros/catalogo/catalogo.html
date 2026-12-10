@@ -1,7 +1,10 @@
 <main class="catalogo">
   <header class="cabecalho">
     <h1>Catálogo de livros</h1>
-    <button mat-flat-button type="button" (click)="abrirFormulario(formulario)">Novo livro</button>
+    <button mat-flat-button type="button" (click)="abrirFormulario(formulario)">
+      <mat-icon fontSet="icone-adicionar" aria-hidden="true">+</mat-icon>
+      Novo livro
+    </button>
   </header>
 
   <form class="filtros" (submit)="$event.preventDefault(); buscar(titulo.value, categoria.value)">

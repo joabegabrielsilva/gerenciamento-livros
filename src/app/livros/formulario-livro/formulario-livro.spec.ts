@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormularioLivro } from './formulario-livro';
 
@@ -8,6 +9,7 @@ describe('FormularioLivro', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FormularioLivro],
+      providers: [provideHttpClient()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FormularioLivro);
