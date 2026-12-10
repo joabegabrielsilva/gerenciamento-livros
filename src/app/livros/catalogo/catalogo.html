@@ -1,0 +1,110 @@
+<main class="catalogo">
+  <header class="cabecalho">
+    <h1>Catálogo de livros</h1>
+    <button mat-flat-button type="button" (click)="abrirFormulario(formulario)">Novo livro</button>
+  </header>
+
+  <form class="filtros" (submit)="$event.preventDefault(); buscar(titulo.value, categoria.value)">
+    <mat-form-field appearance="outline">
+      <mat-label>Título</mat-label>
+      <input matInput #titulo type="search" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Categoria</mat-label>
+      <input matInput #categoria type="search" />
+    </mat-form-field>
+    <div class="botoes-filtro">
+      <button mat-flat-button type="submit">Buscar</button>
+      <button
+        mat-button
+        type="button"
+        (click)="titulo.value = ''; categoria.value = ''; buscar('', '')"
+      >
+        Limpar
+      </button>
+    </div>
+  </form>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Colunas opcionais</mat-label>
+    <mat-select multiple [value]="opcionais()" (selectionChange)="opcionais.set($event.value)">
+      @for (coluna of colunas; track coluna.id) {
+        <mat-option [value]="coluna.id">{{ coluna.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @let estado = resultado();
+  @if (estado.status === 'carregando') {
+    <p role="status">Carregando livros…</p>
+  }
+  @if (estado.status === 'erro') {
+    <p role="alert">Não foi possível carregar o catálogo. Confira se a API está rodando.</p>
+    <button mat-stroked-button type="button" (click)="recarregar()">Tentar novamente</button>
+  }
+
+  <div class="tabela" role="region" aria-label="Resultados do catálogo" tabindex="0">
+    <table
+      mat-table
+      [dataSource]="estado.page?.data ?? []"
+      matSort
+      matSortDisableClear
+      [matSortActive]="estado.query.sort.replace('-', '')"
+      [matSortDirection]="estado.query.sort.startsWith('-') ? 'desc' : 'asc'"
+      (matSortChange)="ordenar($event)"
+      aria-label="Livros"
+    >
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Título</th>
+        <td mat-cell *matCellDef="let livro">{{ livro.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Categoria</th>
+        <td mat-cell *matCellDef="let livro">{{ livro.category }}</td>
+      </ng-container>
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Preço</th>
+        <td mat-cell *matCellDef="let livro">
+          {{ livro.price | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Descrição</th>
+        <td mat-cell *matCellDef="let livro">{{ livro.description }}</td>
+      </ng-container>
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let livro">
+          <button mat-button type="button" (click)="abrirFormulario(formulario, livro)">
+            Editar
+          </button>
+          <button mat-button type="button" (click)="excluir(livro, estado.page!)">Excluir</button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="exibidas()"></tr>
+      <tr mat-row *matRowDef="let linha; columns: exibidas()"></tr>
+    </table>
+  </div>
+
+  @if (estado.status === 'pronto' && !estado.page.items) {
+    <p role="status">Nenhum livro encontrado.</p>
+  }
+  <mat-paginator
+    aria-label="Páginas do catálogo"
+    [length]="estado.page?.items ?? 0"
+    [pageIndex]="estado.query.page - 1"
+    [pageSize]="estado.query.pageSize"
+    [pageSizeOptions]="[3, 5, 10]"
+    (page)="paginar($event)"
+  />
+</main>
+
+<ng-template #formulario let-livro let-ref="dialogRef">
+  <h2 mat-dialog-title>{{ livro ? 'Editar livro' : 'Novo livro' }}</h2>
+  <mat-dialog-content>
+    <app-formulario-livro [book]="livro" (saved)="ref.close(true)" />
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close type="button">Fechar</button>
+  </mat-dialog-actions>
+</ng-template>
